@@ -1,0 +1,11 @@
+const { User, Gift } = require('../../src/models');
+const auth = require('../../src/services/authService');
+const app = require('../../src/app');
+const request = require('supertest');
+const credentials = { name: 'Тестовый пользователь', email: 'tester@example.test', password: 'Santa123!' };
+const makeUser = (overrides = {}) => User.create({ email: credentials.email, name: credentials.name, passwordHash: 'fixture-only', ...overrides });
+const makeGift = (overrides = {}) => Gift.create({ title: 'Подарок', description: 'Тестовый подарок', priceInPoints: 50, stock: 3, ...overrides });
+const register = (overrides = {}) => auth.register({ ...credentials, ...overrides });
+const api = () => request(app);
+const bearer = token => `Bearer ${token}`;
+module.exports = { credentials, makeUser, makeGift, register, api, bearer };
